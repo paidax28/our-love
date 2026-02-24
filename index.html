@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我们恋爱啦</title>
+    <style>
+        body { text-align: center; font-family: "微软雅黑"; background: #ffebf0; color: #ff4d6d; }
+        .heart { font-size: 100px; color: #ff4d6d; margin-top: 50px; animation: beat 1s infinite; }
+        @keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        .timer { font-size: 24px; margin-top: 20px; font-weight: bold; }
+        .days { font-size: 48px; color: #c9184a; }
+        .footer { margin-top: 50px; font-size: 14px; color: #ff758f; }
+    </style>
+</head>
+<body>
+    <div class="heart">❤️</div>
+    <h1>我们已经在一起</h1>
+    <div class="timer">
+        第 <span id="days" class="days">0</span> 天
+    </div>
+    <p>开始日期：2023年6月30日</p>
+    
+    <div class="footer">陪你走过的每一个周末都很精彩 ✨</div>
+
+    <script>
+        function countTime() {
+            var start = new Date("2023-06-30").getTime();
+            var now = new Date().getTime();
+            var diff = now - start;
+            document.getElementById("days").innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+        }
+        setInterval(countTime, 1000);
+        countTime();
+    </script>
+</body>
+</html>
